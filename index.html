@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سَريع | منصة التوصيل والخدمات اللوجستية الذكية</title>
+    <!-- Google Fonts: Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand">
+                <div class="logo-mark">
+                    <i data-lucide="zap"></i>
+                </div>
+                <span class="brand-name">سَريع <small>SAREE'</small></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#hero" class="active">الرئيسية</a>
+                <a href="#track">تتبع شحنتك</a>
+                <a href="#services">الخدمات</a>
+                <a href="#calculator">حاسبة التكلفة</a>
+                <a href="#order">طلب توصيل</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" aria-label="تبديل المظهر">
+                    <i data-lucide="moon" class="moon-icon"></i>
+                    <i data-lucide="sun" class="sun-icon"></i>
+                </button>
+                <a href="#order" class="btn btn-primary btn-sm">ابدأ الشحن</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section class="hero" id="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="pulse-dot"></span>
+                    تغطية فورية في جميع المناطق والمدن
+                </div>
+                <h1 class="hero-title">
+                    شحناتك تصل <span class="text-accent">أسرع، أأمن</span> وبشفافية تامة.
+                </h1>
+                <p class="hero-subtitle">
+                    منصة لوجستية ذكية تربط التجار والأفراد بشبكة من الكباتن المعتمدين. تتبع لحظي، تسعير واضح، ودعم فني على مدار الساعة.
+                </p>
+
+                <!-- مربع التتبع السريع -->
+                <div class="quick-track-box" id="track">
+                    <form id="trackForm" class="track-form">
+                        <div class="input-with-icon">
+                            <i data-lucide="package-search"></i>
+                            <input type="text" id="trackingInput" placeholder="أدخل رقم الشحنة (مثال: SR-2026)" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">تتبع الآن</button>
+                    </form>
+                    <p class="track-hint">جرب الأرقام التجريبية: <button type="button" class="chip-btn" data-track="SR-2026">SR-2026</button> <button type="button" class="chip-btn" data-track="SR-8841">SR-8841</button></p>
+                </div>
+
+                <!-- مؤشرات الأداء -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>+120K</strong>
+                        <span>شحنة ناجحة</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <strong>45 د</strong>
+                        <span>متوسط التوصيل الداخلي</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <strong>99.4%</strong>
+                        <span>نسبة الالتزام بالوقت</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- البطاقة التفاعلية لعرض حالة التتبع -->
+            <div class="hero-visual">
+                <div class="glass-card tracking-card" id="trackingResultCard">
+                    <div class="card-header">
+                        <div>
+                            <span class="label">رقم الشحنة</span>
+                            <h3 id="resTrackingId">SR-2026</h3>
+                        </div>
+                        <span class="status-badge in-transit" id="resStatusBadge">في الطريق للعميل</span>
+                    </div>
+
+                    <div class="route-summary">
+                        <div class="route-point">
+                            <small>من</small>
+                            <strong id="resOrigin">صنعاء - حدة</strong>
+                        </div>
+                        <div class="route-line">
+                            <i data-lucide="truck"></i>
+                        </div>
+                        <div class="route-point">
+                            <small>إلى</small>
+                            <strong id="resDestination">صنعاء - السبعين</strong>
+                        </div>
+                    </div>
+
+                    <div class="timeline" id="resTimeline">
+                        <!-- يتم تعبئتها ديناميكياً عبر JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section class="services section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">حلولنا اللوجستية</span>
+                <h2>خدمات مصممة لسرعة أعمالك</h2>
+                <p>سواء كنت متجراً إلكترونياً أو فرداً يرسل طرداً شخصياً، لدينا الخيار المناسب لك.</p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="service-icon"><i data-lucide="zap"></i></div>
+                    <h3>توصيل فوري (إكسبريس)</h3>
+                    <p>استلام وتسليم داخل المدينة خلال أقل من ساعتين مع أولوية قصوى وتتبع مباشر لمسار الكابتن.</p>
+                    <span class="service-meta">مثالي للمستندات والطلبات العاجلة</span>
+                </article>
+
+                <article class="service-card featured">
+                    <div class="service-icon"><i data-lucide="shopping-bag"></i></div>
+                    <h3>حلول المتاجر الإلكترونية</h3>
+                    <p>تحصيل المبالغ عند الاستلام (COD)، تسوية مالية أسبوعية سريعة، وإدارة احترافية للمرتجعات.</p>
+                    <span class="service-meta">الأكثر طلباً للتجار</span>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon"><i data-lucide="map"></i></div>
+                    <h3>شحن بين المحافظات</h3>
+                    <p>رحلات يومية منظمة وتغليف آمن للشحنات الحساسة والثمينة بأسعار تنافسية ومواعيد ثابتة.</p>
+                    <span class="service-meta">تأمين شامل على الشحنات</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- حاسبة التكلفة + نموذج طلب التوصيل -->
+    <section class="calculator-order section" id="calculator">
+        <div class="container split-grid">
+            <!-- حاسبة التكلفة التفاعلية -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <i data-lucide="calculator"></i>
+                    <div>
+                        <h3>حاسبة التكلفة التقديرية</h3>
+                        <p>احسب تكلفة شحنتك فوراً قبل إرسال الطلب</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="calcType">نوع التوصيل</label>
+                    <select id="calcType">
+                        <option value="local" data-base="1000">توصيل داخل المدينة (اقتصادي)</option>
+                        <option value="express" data-base="1800">توصيل فوري إكسبريس (خلال ساعة)</option>
+                        <option value="intercity" data-base="3500">شحن بين المحافظات</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="calcWeight">الوزن التقريبي: <strong id="weightValue">2 كجم</strong></label>
+                    <input type="range" id="calcWeight" min="1" max="25" value="2" step="1">
+                    <div class="range-labels">
+                        <span>1 كجم</span>
+                        <span>25 كجم</span>
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="calcFragile">
+                        <span>تغليف خاص للمنتجات القابلة للكسر (+500 ريال)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="calcCod">
+                        <span>خدمة الدفع عند الاستلام (+300 ريال)</span>
+                    </label>
+                </div>
+
+                <div class="price-display">
+                    <span>التكلفة التقديرية</span>
+                    <strong id="estimatedPrice">1,200 <small>ريال</small></strong>
+                </div>
+            </div>
+
+            <!-- نموذج إنشاء طلب توصيل -->
+            <div class="panel-card" id="order">
+                <div class="panel-header">
+                    <i data-lucide="send"></i>
+                    <div>
+                        <h3>اطلب مندوباً الآن</h3>
+                        <p>سيتم توليد رقم تتبع فوري لشحنتك بمجرد تأكيد الطلب</p>
+                    </div>
+                </div>
+
+                <form id="orderForm" class="order-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="senderName">اسم المرسل</label>
+                            <input type="text" id="senderName" placeholder="الاسم الكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderPhone">رقم الهاتف</label>
+                            <input type="tel" id="senderPhone" placeholder="7XXXXXXXX" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pickupLocation">موقع الاستلام</label>
+                            <input type="text" id="pickupLocation" placeholder="مثال: شارع حدة" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dropoffLocation">موقع التسليم</label>
+                            <input type="text" id="dropoffLocation" placeholder="مثال: جولة المصباحي" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="packageNotes">وصف الشحنة أو ملاحظات للكابتن</label>
+                        <textarea id="packageNotes" rows="2" placeholder="أجهزة إلكترونية، مستندات، أو وقت التسليم المفضل..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>تأكيد الطلب وإصدار رقم التتبع</span>
+                        <i data-lucide="arrow-left"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="brand">
+                    <div class="logo-mark"><i data-lucide="zap"></i></div>
+                    <span class="brand-name">سَريع <small>SAREE'</small></span>
+                </div>
+                <p>شريكك اللوجستي الموثوق لنقل الشحنات والطرود بسرعة ودقة عالية في كل وقت.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <a href="#track">تتبع شحنة</a>
+                <a href="#services">الخدمات</a>
+                <a href="#calculator">الأسعار</a>
+                <a href="#order">اطلب الآن</a>
+            </div>
+
+            <div class="footer-contact">
+                <h4>تواصل معنا</h4>
+                <p><i data-lucide="phone"></i> 800-000-000 (الرقم المجاني)</p>
+                <p><i data-lucide="mail"></i> support@saree-delivery.ye</p>
+                <p><i data-lucide="map-pin"></i> المركز الرئيسي - شارع حدة، صنعاء</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 منصة سَريع للتوصيل والخدمات اللوجستية. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- إشعار تفاعلي (Toast Notification) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
